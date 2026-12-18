@@ -15,6 +15,8 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+  //分类列表
+  List<CategoryItem> _categoryList = [];
 
    List<BannerItem> _bannerList =[
     // BannerItem(id: "1", imgUrl: "https://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/meituan/1.jpg"),
@@ -27,7 +29,7 @@ class _HomeViewState extends State<HomeView> {
     return [
       SliverToBoxAdapter(child: HmSlider(bannerList: _bannerList,)),
       SliverToBoxAdapter(child: SizedBox(height: 10)),
-      SliverToBoxAdapter(child: HmCategory()),
+      SliverToBoxAdapter(child: HmCategory(categoryList: _categoryList)),
       SliverToBoxAdapter(child: SizedBox(height: 10)),
       SliverToBoxAdapter(child: HmSuggestion()),
       SliverToBoxAdapter(child: SizedBox(height: 10)),
@@ -54,13 +56,21 @@ class _HomeViewState extends State<HomeView> {
     // TODO: implement initState
     super.initState();
     _getBannerList();
+    _getCategoryList();
   }
 
+
+
+//获取轮播图列表
   void _getBannerList ()async{
    _bannerList = await getBannerListAPI();
    setState(() {});
   }
-
+//获取分类列表
+  void _getCategoryList ()async{
+   _categoryList = await getCategoryListAPI();
+   setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
