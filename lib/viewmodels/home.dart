@@ -94,3 +94,110 @@ class CategoryItem {
     );
   }
 }
+
+
+//特惠推荐数据结构
+class SpecialOfferData {
+  final String id;
+  final String title;
+  final List<SpecialOfferSubType> subTypes;
+
+  SpecialOfferData({
+    required this.id,
+    required this.title,
+    required this.subTypes,
+  });
+
+  factory SpecialOfferData.formJSON(Map<String, dynamic> json) {
+    return SpecialOfferData(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      subTypes: (json['subTypes'] as List<dynamic>)
+          .map(
+            (item) => SpecialOfferSubType.formJSON(
+              item as Map<String, dynamic>,
+            ),
+          )
+          .toList(),
+    );
+  }
+}
+
+class SpecialOfferSubType {
+  final String id;
+  final String title;
+  final GoodsItems goodsItems;
+
+  SpecialOfferSubType({
+    required this.id,
+    required this.title,
+    required this.goodsItems,
+  });
+
+  factory SpecialOfferSubType.formJSON(Map<String, dynamic> json) {
+    return SpecialOfferSubType(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      goodsItems: GoodsItems.formJSON(
+        json['goodsItems'] as Map<String, dynamic>,
+      ),
+    );
+  }
+}
+
+class GoodsItems {
+  final int counts;
+  final int pageSize;
+  final int pages;
+  final int page;
+  final List<GoodsItem> items;
+
+  GoodsItems({
+    required this.counts,
+    required this.pageSize,
+    required this.pages,
+    required this.page,
+    required this.items,
+  });
+
+  factory GoodsItems.formJSON(Map<String, dynamic> json) {
+    return GoodsItems(
+      counts: json['counts'] as int,
+      pageSize: json['pageSize'] as int,
+      pages: json['pages'] as int,
+      page: json['page'] as int,
+      items: (json['items'] as List<dynamic>)
+          .map((item) => GoodsItem.formJSON(item as Map<String, dynamic>))
+          .toList(),
+    );
+  }
+}
+
+class GoodsItem {
+  final String id;
+  final String name;
+  final String? desc;
+  final String price;
+  final String picture;
+  final int orderNum;
+
+  GoodsItem({
+    required this.id,
+    required this.name,
+    required this.desc,
+    required this.price,
+    required this.picture,
+    required this.orderNum,
+  });
+
+  factory GoodsItem.formJSON(Map<String, dynamic> json) {
+    return GoodsItem(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      desc: json['desc'] as String?,
+      price: json['price'] as String,
+      picture: json['picture'] as String,
+      orderNum: json['orderNum'] as int,
+    );
+  }
+}

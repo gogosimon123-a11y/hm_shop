@@ -15,3 +15,11 @@ Future<List<CategoryItem>> getCategoryListAPI () async {
   return CategoryItem.formJSON(item as Map<String, dynamic>);
  }).toList();
 }
+
+//获取特惠推荐列表
+Future<SpecialOfferData> getSpecialOfferListAPI () async {
+  return SpecialOfferData.formJSON(
+    await dioRequest.get(HttpConstants.PRODUCT_LIST
+    )
+  );
+}

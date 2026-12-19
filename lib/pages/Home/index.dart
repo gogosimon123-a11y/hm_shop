@@ -31,7 +31,7 @@ class _HomeViewState extends State<HomeView> {
       SliverToBoxAdapter(child: SizedBox(height: 10)),
       SliverToBoxAdapter(child: HmCategory(categoryList: _categoryList)),
       SliverToBoxAdapter(child: SizedBox(height: 10)),
-      SliverToBoxAdapter(child: HmSuggestion()),
+      SliverToBoxAdapter(child: HmSuggestion(specialOfferData: _specialOfferData)),
       SliverToBoxAdapter(child: SizedBox(height: 10)),
       SliverToBoxAdapter(
         child: Padding(
@@ -51,14 +51,27 @@ class _HomeViewState extends State<HomeView> {
 
     ];
   }
+  //特惠推荐数据
+  SpecialOfferData _specialOfferData = SpecialOfferData(
+    id: "",
+    title: "",
+    subTypes: [],
+  );
+
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
     _getBannerList();
     _getCategoryList();
+    _getSpecialOfferList();
   }
-
+  //获取特惠推荐数据
+  void _getSpecialOfferList ()async{
+    _specialOfferData = await getSpecialOfferListAPI();
+    setState(() {});
+  }
 
 
 //获取轮播图列表
