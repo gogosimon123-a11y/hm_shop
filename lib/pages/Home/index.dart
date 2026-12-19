@@ -51,8 +51,7 @@ class _HomeViewState extends State<HomeView> {
         )
         ),
       SliverToBoxAdapter(child: SizedBox(height: 10)),
-      HmMoreList(),
-
+      HmMoreList(recommendList: _recommendList), // 
     ];
   }
   //特惠推荐数据
@@ -68,6 +67,15 @@ SpecialOfferData _inVogueResult = SpecialOfferData(
   title: "",
   subTypes: [],
 );
+
+// 推荐列表
+List<GoodDetailItem> _recommendList = [];
+
+// 获取推荐列表
+void _getRecommendList() async {
+  _recommendList = await getRecommendListAPI({"limit": 10});
+  setState(() {});
+}
 
 // 一站式推荐
 SpecialOfferData _oneStopResult = SpecialOfferData(
@@ -98,6 +106,7 @@ void _getOneStopList() async {
     _getSpecialOfferList();
     _getInVogueList();
     _getOneStopList();
+    _getRecommendList();
   }
   //获取特惠推荐数据
   void _getSpecialOfferList ()async{
