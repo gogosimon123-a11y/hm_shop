@@ -23,3 +23,19 @@ Future<SpecialOfferData> getSpecialOfferListAPI () async {
     )
   );
 }
+
+// 热榜推荐
+Future<SpecialOfferData> getInVogueListAPI() async {
+  // 返回请求
+  return SpecialOfferData.formJSON(
+    await dioRequest.get(HttpConstants.IN_VOGUE_LIST),
+  );
+}
+
+// 一站式推荐
+Future<SpecialOfferData> getOneStopListAPI() async {
+  // 返回请求
+  return SpecialOfferData.formJSON(
+    await dioRequest.get(HttpConstants.ONE_STOP_LIST),
+  );
+}
