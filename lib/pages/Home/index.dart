@@ -71,10 +71,26 @@ SpecialOfferData _inVogueResult = SpecialOfferData(
 // 推荐列表
 List<GoodDetailItem> _recommendList = [];
 
+//页码
+int _page = 1;
+bool _isLoading = false;
+bool _hasMore = true;
+
 // 获取推荐列表
 void _getRecommendList() async {
-  _recommendList = await getRecommendListAPI({"limit": 10});
+  if(_isLoading || !_hasMore){
+    return;
+  }
+  _isLoading=true;
+  int requestLimit= _page*10;
+  _recommendList = await getRecommendListAPI({"limit": requestLimit});
+  _isLoading=false;
   setState(() {});
+  if (_recommendList.length < requestLimit) {
+    _hasMore=false;
+    return;
+  }
+  _page++;
 }
 
 // 一站式推荐
@@ -107,7 +123,21 @@ void _getOneStopList() async {
     _getInVogueList();
     _getOneStopList();
     _getRecommendList();
+    _registerEvent();
   }
+
+  //监听滚动到底部的事件
+  void _registerEvent() {
+    _controller.addListener((){
+      if(_controller.position.pixels >=
+      (_controller.position.maxScrollExtent-50)){
+        _getRecommendList();
+      }
+    });
+  }
+
+
+
   //获取特惠推荐数据
   void _getSpecialOfferList ()async{
     _specialOfferData = await getSpecialOfferListAPI();
@@ -126,8 +156,11 @@ void _getOneStopList() async {
    setState(() {});
   }
 
+  final ScrollController _controller = ScrollController ();
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(slivers: _getScrollChildern(),);
+    return CustomScrollView(
+      controller: _controller,
+      slivers: _getScrollChildern(),);
   }
 }
