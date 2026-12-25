@@ -227,3 +227,32 @@ class GoodDetailItem extends GoodsItem {
     );
   }
 }
+
+
+class GoodsDetailsItems {
+  final int counts;
+  final int pageSize;
+  final int pages;
+  final int page;
+  final List<GoodDetailItem> items;
+
+  GoodsDetailsItems({
+    required this.counts,
+    required this.pageSize,
+    required this.pages,
+    required this.page,
+    required this.items,
+  });
+
+  factory GoodsDetailsItems.formJSON(Map<String, dynamic> json) {
+    return GoodsDetailsItems(
+      counts: json['counts'] as int,
+      pageSize: json['pageSize'] as int,
+      pages: json['pages'] as int,
+      page: json['page'] as int,
+      items: (json['items'] as List<dynamic>)
+          .map((item) => GoodDetailItem.formJSON(item as Map<String, dynamic>))
+          .toList(),
+    );
+  }
+}

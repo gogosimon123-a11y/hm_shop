@@ -59,7 +59,7 @@ class _MainPageState extends State<MainPage> {
       HomeView(),
       CategoryView(),
       CartView(),
-      MyView()
+      MineView()
       ];
   }
 
