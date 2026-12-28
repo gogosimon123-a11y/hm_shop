@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hm_shop/api/my.dart';
 import 'package:hm_shop/components/Home/HmMoreList.dart';
 import 'package:hm_shop/components/My/HmGuess.dart';
@@ -33,11 +33,16 @@ class _MineViewState extends State<MineView> {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                Text(
+              children: [
+                GestureDetector(
+                  onTap: (){
+                    Navigator.pushNamed(context, "/login");
+                  },
+                  child: Text(
                   'Sign In',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                 ),
+                )
               ],
             ),
           ),
