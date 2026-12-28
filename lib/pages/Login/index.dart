@@ -1,3 +1,5 @@
+import 'package:dio/dio.dart';
+import 'package:hm_shop/api/user.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hm_shop/utils/ToastUtils.dart';
 
@@ -67,6 +69,19 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+  _login() async {
+    try {
+      final res= await  loginAPI({
+      "account":_phoneController.text,
+      "password":_codeController.text
+    });
+    print(res);
+    ToastUtils.showToast(context, "Login successful.");
+    Navigator.pop(context);
+    } catch (e) {
+      ToastUtils.showToast(context, (e as DioException).message);
+    }
+  }
   // 登录按钮Widget
   Widget _buildLoginButton() {
     return SizedBox(
@@ -77,11 +92,11 @@ class _LoginPageState extends State<LoginPage> {
           // 登录逻辑
           if( _key.currentState!.validate()){
             if(_isChecked){
-
+              _login();
             }else{
               ToastUtils.showToast(context, "Please agree to the Terms of Service.");
             }
-          };
+          }
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.black,
