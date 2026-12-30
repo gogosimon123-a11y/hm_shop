@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:hm_shop/api/user.dart';
+import 'package:hm_shop/stores/UserController.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hm_shop/utils/ToastUtils.dart';
 
@@ -13,6 +15,7 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   TextEditingController _phoneController = TextEditingController(); // 账号控制器
   TextEditingController _codeController = TextEditingController(); // 密码控制器
+  final UserController _userController=Get.find();
 
   // 用户账号Widget
   Widget _buildPhoneTextField() {
@@ -75,7 +78,7 @@ class _LoginPageState extends State<LoginPage> {
       "account":_phoneController.text,
       "password":_codeController.text
     });
-    print(res);
+    _userController.updateUserInfo(res);
     ToastUtils.showToast(context, "Login successful.");
     Navigator.pop(context);
     } catch (e) {

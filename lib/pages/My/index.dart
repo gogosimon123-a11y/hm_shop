@@ -1,3 +1,8 @@
+import 'package:get/get_instance/src/extension_instance.dart';
+// import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/utils.dart';
+import 'package:hm_shop/stores/UserController.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hm_shop/api/my.dart';
 import 'package:hm_shop/components/Home/HmMoreList.dart';
@@ -12,6 +17,9 @@ class MineView extends StatefulWidget {
 }
 
 class _MineViewState extends State<MineView> {
+
+  final UserController _userController=Get.put(UserController());
+
   Widget _buildHeader() {
     return Container(
       decoration: BoxDecoration(
@@ -24,25 +32,39 @@ class _MineViewState extends State<MineView> {
       padding: const EdgeInsets.only(left: 20, right: 40, top: 80, bottom: 20),
       child: Row(
         children: [
-          CircleAvatar(
+          Obx((){
+            return CircleAvatar(
             radius: 26,
-            backgroundImage: const AssetImage('lib/assets/goods_avatar.png'),
+            backgroundImage: 
+            _userController.user.value.avatar.isNotEmpty ?
+            NetworkImage(_userController.user.value.avatar)
+            :AssetImage('lib/assets/goods_avatar.png'),
             backgroundColor: Colors.white,
-          ),
+            );
+          }),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                GestureDetector(
+                Obx((){
+                  return GestureDetector(
                   onTap: (){
-                    Navigator.pushNamed(context, "/login");
+                    if(_userController.user.value.id.isEmpty){
+                      Navigator.pushNamed(context,"/login");
+                    }
                   },
                   child: Text(
-                  'Sign In',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  _userController.user.value.id.isNotEmpty
+                    ? _userController.user.value.account
+                   :'Sign In',
+                  style: TextStyle(
+                    fontSize: 18, 
+                    fontWeight: FontWeight.w600),
                 ),
-                )
+                );
+                })
+                
               ],
             ),
           ),
