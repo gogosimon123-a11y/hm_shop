@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:hm_shop/api/user.dart';
+import 'package:hm_shop/stores/TokenManager.dart';
 import 'package:hm_shop/stores/UserController.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:hm_shop/utils/ToastUtils.dart';
@@ -79,6 +80,8 @@ class _LoginPageState extends State<LoginPage> {
       "password":_codeController.text
     });
     _userController.updateUserInfo(res);
+    tokenManager.setToken(res.token);
+    
     ToastUtils.showToast(context, "Login successful.");
     Navigator.pop(context);
     } catch (e) {
